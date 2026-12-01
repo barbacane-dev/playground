@@ -72,14 +72,10 @@ paths:
             type: string
       requestBody:
         required: false
+        # No schemas: the gateway validates only JSON and form bodies (E1073).
         content:
-          application/octet-stream:
-            schema:
-              type: string
-              format: binary
-          text/plain:
-            schema:
-              type: string
+          application/octet-stream: {}
+          text/plain: {}
       x-barbacane-middlewares:
         - name: oidc-auth
           config:
